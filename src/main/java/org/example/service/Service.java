@@ -2,9 +2,7 @@ package org.example.service;
 
 import java.util.List;
 
-public interface Service<T, Integer> {
+public interface Service<T, ID> {
     T getById(int id);
     List<T> getAll();
-
-    //какие методы должны реализовывать сервисы придумаете сами
 }
