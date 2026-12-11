@@ -5,11 +5,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-/**
- * Общая точка подключения и инициализации SQLite.
- * По умолчанию файл БД repair-service.db создаётся в рабочей директории.
- * URL можно переопределить системным свойством repair.db.url.
- */
+
 public final class Database {
     private static final String DEFAULT_URL = "jdbc:sqlite:repair-service.db";
     private static final String URL = System.getProperty("repair.db.url", DEFAULT_URL);
