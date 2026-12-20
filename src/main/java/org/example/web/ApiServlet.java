@@ -108,7 +108,7 @@ public class ApiServlet extends HttpServlet {
                 } else { send(resp,405,message("Method or route not supported")); return; }
             } else { send(resp,404,message("Unknown API route")); return; }
             send(resp,status,result);
-        } catch (IllegalArgumentException ex) {
+        } catch (IllegalArgumentException | JsonParseException ex) {
             send(resp,400,message(ex.getMessage()==null?"Invalid request":ex.getMessage()));
         } catch (Exception ex) {
             send(resp,500,message("Internal server error"));
