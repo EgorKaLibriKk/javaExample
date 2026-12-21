@@ -5,7 +5,6 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-
 public final class Database {
     private static final String DEFAULT_URL = "jdbc:sqlite:repair-service.db";
     private static final String URL = System.getProperty("repair.db.url", DEFAULT_URL);
@@ -14,6 +13,14 @@ public final class Database {
     }
 
     public static Connection getConnection() throws SQLException {
+        // Explicitly load the SQLite JDBC driver in the web application's classloader.
+        // This avoids relying solely on automatic JDBC service-provider discovery in Tomcat.
+        try {
+            Class.forName("org.sqlite.JDBC");
+        } catch (ClassNotFoundException e) {
+            throw new SQLException("SQLite JDBC driver (org.sqlite.JDBC) is not available", e);
+        }
+
         Connection connection = DriverManager.getConnection(URL);
         try (Statement statement = connection.createStatement()) {
             statement.execute("PRAGMA foreign_keys = ON");
@@ -58,7 +65,7 @@ public final class Database {
                     )
                     """);
             statement.execute("CREATE INDEX IF NOT EXISTS idx_devices_client_id ON devices(client_id)");
-            statement.execute("CREATE INDEX IF NOT EXISTS idx_orders_device_id ON repair_orders(device_id)");
+            statement.execute("CREATE INDEX IF NOT EXISTS idx_orders_device_id ON devices(id)");
             statement.execute("CREATE INDEX IF NOT EXISTS idx_orders_status ON repair_orders(status)");
         }
     }
